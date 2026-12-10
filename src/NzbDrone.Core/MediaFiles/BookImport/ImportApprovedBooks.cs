@@ -324,6 +324,7 @@ namespace NzbDrone.Core.MediaFiles.BookImport
             foreach (var bookImport in bookImports)
             {
                 var book = bookImport.First().ImportDecision.Item.Book;
+
                 // A book without a monitored edition used to throw here and abort
                 // the whole import after the trackfiles were already inserted,
                 // leaving books without their file count.
