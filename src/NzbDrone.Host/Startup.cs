@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -94,6 +95,15 @@ namespace NzbDrone.Host
                 STJson.ApplySerializerSettings(options.JsonSerializerOptions);
             })
             .AddControllersAsServices();
+
+            // DryIoc auto-resolves every concrete type, so .NET 10's binding-source
+            // inference reports each Resource type as a DI service and binds action
+            // parameters from Services instead of the JSON body, leaving them empty.
+            // Restore body binding globally; services stay explicit via [FromServices].
+            services.Configure<ApiBehaviorOptions>(options =>
+            {
+                options.DisableImplicitFromServicesParameters = true;
+            });
 
             services.AddSwaggerGen(c =>
             {
