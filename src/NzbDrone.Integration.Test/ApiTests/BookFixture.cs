@@ -1,6 +1,6 @@
 using System.Net;
-using NzbDrone.Core.Books;
 using NUnit.Framework;
+using NzbDrone.Core.Books;
 using Readarr.Api.V1.Author;
 using Readarr.Api.V1.Books;
 
@@ -37,7 +37,7 @@ namespace NzbDrone.Integration.Test.ApiTests
                     Monitored = true,
                     AddOptions = new AddAuthorOptions
                     {
-                        Monitor = NewItemMonitorTypes.New,
+                        Monitor = MonitorTypes.All,
                         SearchForMissingBooks = false
                     }
                 }

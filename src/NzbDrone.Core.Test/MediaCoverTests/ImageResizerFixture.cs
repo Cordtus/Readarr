@@ -2,11 +2,11 @@ using System;
 using System.IO;
 using FluentAssertions;
 using Moq;
+using NetVips;
 using NUnit.Framework;
 using NzbDrone.Common.Disk;
 using NzbDrone.Common.EnvironmentInfo;
 using NzbDrone.Core.Test.Framework;
-using NetVips;
 
 namespace NzbDrone.Core.Test.MediaCoverTests
 {
