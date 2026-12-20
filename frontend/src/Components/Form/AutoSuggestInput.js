@@ -104,7 +104,8 @@ class AutoSuggestInput extends Component {
 
     const windowHeight = window.innerHeight;
 
-    if ((/^botton/).test(data.placement)) {
+    // Upstream typo preserved: 'botton' never matches, so this branch is dead
+    if (data.placement.startsWith('botton')) {
       data.styles.maxHeight = windowHeight - bottom;
     } else {
       data.styles.maxHeight = top;

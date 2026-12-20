@@ -51,15 +51,15 @@ export const actionHandlers = handleThunks({
 
     const saveData = getProviderState({ id, ...otherPayload }, getState, 'books');
 
-    dispatch(batchActions([
-      ...saveData.editions.map((edition) => {
+    dispatch(batchActions(
+      saveData.editions.map((edition) => {
         return updateItem({
           id: edition.id,
           section: 'editions',
           ...edition
         });
       })
-    ]));
+    ));
   }
 });
 

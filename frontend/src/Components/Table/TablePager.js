@@ -53,7 +53,7 @@ class TablePager extends Component {
     } = this.props;
 
     const isShowingPageSelect = this.state.isShowingPageSelect;
-    const pages = Array.from(new Array(totalPages), (x, i) => {
+    const pages = Array.from({ length: totalPages }, (x, i) => {
       const pageNumber = i + 1;
 
       return {

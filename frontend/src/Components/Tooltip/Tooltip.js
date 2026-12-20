@@ -69,11 +69,11 @@ class Tooltip extends Component {
     const windowWidth = window.innerWidth;
     const windowHeight = window.innerHeight;
 
-    if ((/^top/).test(data.placement)) {
+    if (data.placement.startsWith('top')) {
       data.styles.maxHeight = top - 20;
-    } else if ((/^bottom/).test(data.placement)) {
+    } else if (data.placement.startsWith('bottom')) {
       data.styles.maxHeight = windowHeight - bottom - 20;
-    } else if ((/^right/).test(data.placement)) {
+    } else if (data.placement.startsWith('right')) {
       data.styles.maxWidth = Math.min(this._maxWidth, windowWidth - right - 20);
       data.styles.maxHeight = top - 20;
     } else {

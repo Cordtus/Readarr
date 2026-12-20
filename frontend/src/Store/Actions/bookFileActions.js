@@ -124,7 +124,7 @@ export const actionHandlers = handleThunks({
   [DELETE_BOOK_FILE]: function(getState, payload, dispatch) {
     const {
       id: bookFileId,
-      bookEntity: bookEntity = bookEntities.BOOKS
+      bookEntity = bookEntities.BOOKS
     } = payload;
 
     const bookSection = _.last(bookEntity.split('.'));
@@ -134,8 +134,8 @@ export const actionHandlers = handleThunks({
       const books = getState().books.items;
       const booksWithRemovedFiles = _.filter(books, { bookFileId });
 
-      dispatch(batchActions([
-        ...booksWithRemovedFiles.map((book) => {
+      dispatch(batchActions(
+        booksWithRemovedFiles.map((book) => {
           return updateItem({
             section: bookSection,
             ...book,
@@ -143,13 +143,13 @@ export const actionHandlers = handleThunks({
             hasFile: false
           });
         })
-      ]));
+      ));
     });
   },
 
   [DELETE_BOOK_FILES]: function(getState, payload, dispatch) {
     const {
-      bookFileIds: bookFileIds
+      bookFileIds
     } = payload;
 
     dispatch(set({ section, isDeleting: true }));
